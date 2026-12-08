@@ -11,7 +11,7 @@ Next.js 15와 TinaCMS로 구축된 개인 블로그/포트폴리오 웹사이트
 ```bash
 pnpm dev      # TinaCMS + Next.js 개발 서버 실행 (Turbopack)
               # → 사이트: localhost:3000, 관리자 UI: localhost:3000/admin
-pnpm build    # TinaCMS 빌드 + Next.js 프로덕션 빌드 + 사이트맵 생성
+pnpm build    # TinaCMS 빌드 + Next.js 프로덕션 빌드 + 사이트맵·RSS 생성
 pnpm start    # 빌드된 결과물 실행
 pnpm lint     # ESLint 실행
 pnpm deploy   # 빌드 후 out/ 을 gh-pages 브랜치로 subtree push (수동 배포)
@@ -35,6 +35,7 @@ pnpm deploy   # 빌드 후 out/ 을 gh-pages 브랜치로 subtree push (수동 �
 - `posts/` - MDX 형식의 블로그 글
 - `tina/` - TinaCMS 설정 및 생성된 클라이언트/타입
 - `scripts/generate-sitemap.mjs` - 빌드 시 `sitemap.xml` / `robots.txt` 생성
+- `scripts/generate-rss.mjs` - 빌드 시 `posts/` 프론트매터로 `out/rss.xml` 생성
 
 **콘텐츠 시스템 (TinaCMS):**
 - 블로그 글은 `posts/` 디렉토리에 MDX 파일로 저장
