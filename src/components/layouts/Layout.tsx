@@ -1,11 +1,12 @@
 import Head from "next/head";
 import Navbar from "./Navbar";
+import Footer from "./Footer";
 import SEO from "components/SEO";
 import { GA_ID } from "lib/gtag";
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="relative flex h-screen w-screen flex-col items-center gap-8">
+    <div className="mx-auto flex min-h-screen w-full max-w-[720px] flex-col px-6">
       <Head>
         <link rel="icon" href="/logo.jpg" />
         {GA_ID && (
@@ -29,7 +30,8 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       </Head>
       <SEO />
       <Navbar />
-      <main className="w-full p-3 pt-28 pb-20">{children}</main>
+      <main className="w-full flex-1">{children}</main>
+      <Footer />
     </div>
   );
 };

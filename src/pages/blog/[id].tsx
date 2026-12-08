@@ -108,18 +108,18 @@ const Post = ({ data, query, variables, slug, seriesPosts, prev, next }: InferGe
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </Head>
-      <article className="prose mt-10 w-full max-w-3xl mx-auto px-4">
+      <article className="prose mt-10 w-full max-w-none">
         <div className="not-prose mb-8">
           {post.series && (
-            <p className="text-sm font-semibold text-sky-600">
+            <p className="font-mono text-xs tracking-wide text-accent">
               {post.series}
               {post.seriesOrder ? ` (${post.seriesOrder})` : ""}
             </p>
           )}
-          <h1 className="mt-1 text-3xl font-extrabold text-sky-700 sm:text-4xl">
+          <h1 className="mt-2 text-3xl leading-snug font-semibold tracking-tight text-ink sm:text-[34px]">
             {post.title}
           </h1>
-          <div className="mt-3 flex items-center gap-2 text-xs text-gray-400">
+          <div className="mt-3 flex items-center gap-2 font-mono text-xs text-muted">
             <span>{post.date}</span>
             <span>·</span>
             <ViewCounter slug={slug} />

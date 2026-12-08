@@ -54,7 +54,7 @@ export function CommentForm({
   };
 
   const inputClass =
-    "rounded-md border border-gray-200 px-3 py-1.5 text-sm focus:border-sky-400 focus:outline-none";
+    "rounded-md border border-gray-200 px-3 py-1.5 text-sm focus:border-accent focus:outline-none";
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-3">
@@ -101,13 +101,13 @@ export function CommentForm({
         placeholder="댓글을 입력하세요"
         maxLength={2000}
         rows={3}
-        className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-sky-400 focus:outline-none"
+        className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm focus:border-accent focus:outline-none"
       />
       {errors.body && (
         <p className="text-sm text-rose-500">{errors.body.message}</p>
       )}
 
-      {notice && <p className="text-sm text-sky-600">{notice}</p>}
+      {notice && <p className="text-sm text-accent">{notice}</p>}
 
       <div className="flex items-center justify-between">
         <p className="text-xs text-gray-400">
@@ -118,7 +118,7 @@ export function CommentForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="rounded-full bg-sky-600 px-5 py-2 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-60"
+          className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
         >
           {isSubmitting ? "등록 중…" : "댓글 남기기"}
         </button>

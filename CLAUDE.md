@@ -22,13 +22,16 @@ pnpm deploy   # 빌드 후 out/ 을 gh-pages 브랜치로 subtree push (수동 �
 **기술 스택:** Next.js 15 (Pages Router), React 19, TypeScript 5, Tailwind CSS 4, TinaCMS (MDX 콘텐츠 관리), Prism.js (코드 하이라이팅)
 
 **주요 디렉토리:**
-- `src/pages/` - Next.js 페이지 라우트 (`index`, `blog`, `about`, `projects`)
+- `src/pages/` - Next.js 페이지 라우트 (`index`, `blog`, `series`, `about`, `work`), `_document.tsx`(웹폰트 로드)
 - `src/components/` - 컴포넌트
-  - `layouts/` - `Layout`, `Navbar`, `Content`
-  - `Post.tsx`, `SEO.tsx`, `YouTube.tsx`, `LinkCard.tsx`
-- `src/hooks/` - 커스텀 React 훅 (`useScrollDirection`)
+  - `layouts/` - `Layout`(720px 한 줄 칼럼), `Navbar`, `Footer`, `Content`
+  - `SeriesCard.tsx`(홈의 시리즈 카드), `PostList.tsx`·`PostRow.tsx`(연도별 글 목록), `NoteTag.tsx`
+  - `SEO.tsx`, `YouTube.tsx`, `LinkCard.tsx`, `Callout.tsx`, `Video.tsx`, 댓글·좋아요·조회수(Supabase)
+- `src/lib/posts.ts` - 글 요약 조회(`getAllPosts`), 시리즈 묶기, 날짜 포맷 헬퍼
 - `src/lib/gtag.ts` - Google Analytics 헬퍼
 - `src/const/navlinks.ts` - 내비게이션 링크 정의
+- `src/const/series.ts` - 시리즈별 한 줄 설명
+- `src/styles/globals.css` - Tailwind 테마 토큰 (`ink`, `muted`, `line`, `accent`, 폰트)
 - `posts/` - MDX 형식의 블로그 글
 - `tina/` - TinaCMS 설정 및 생성된 클라이언트/타입
 - `scripts/generate-sitemap.mjs` - 빌드 시 `sitemap.xml` / `robots.txt` 생성
@@ -38,7 +41,7 @@ pnpm deploy   # 빌드 후 out/ 을 gh-pages 브랜치로 subtree push (수동 �
 - 프론트매터 필드: `slug`(파일명·URL로 사용), `title`, `date`, `description`
 - 콘텐츠 스키마는 `tina/config.ts`의 `post` 컬렉션에 정의
 - `tina/__generated__/client.ts`의 생성된 클라이언트로 글 조회
-  - 목록: `client.queries.postConnection` (`src/pages/blog/index.tsx`)
+  - 목록: `client.queries.postConnection` (`src/lib/posts.ts`의 `getAllPosts` → 홈, `/blog`)
   - 단일 글: `client.queries.post` + `useTina` + `<TinaMarkdown>` (`src/pages/blog/[id].tsx`)
 - 본문에서 사용 가능한 커스텀 컴포넌트 (config의 `templates`에 정의):
   - `<YouTube id="..." />` - 유튜브 임베드
@@ -50,9 +53,10 @@ pnpm deploy   # 빌드 후 out/ 을 gh-pages 브랜치로 subtree push (수동 �
 2. **직접 작성:** `posts/`에 `.mdx` 파일 생성 후 프론트매터(`slug`, `title`, `date`, `description`) 작성
 
 **라우팅:**
-- `/` → 홈
+- `/` → 홈 (소개 · 시리즈 카드 · 시리즈가 아닌 글 "주절주절")
 - `/blog` - 글 목록, `/blog/[id]` - 개별 글 (파일명이 slug)
-- `/about`, `/projects`
+- `/series` - 시리즈 모음
+- `/about`, `/work` (`/work`는 준비 중이라 내비게이션에서 빠져 있음)
 
 **배포:**
 - `next.config.js`에서 `output: "export"`로 `out/` 디렉토리에 정적 익스포트
@@ -66,8 +70,3 @@ pnpm deploy   # 빌드 후 out/ 을 gh-pages 브랜치로 subtree push (수동 �
 - `tina/config.ts` - TinaCMS 스키마 및 미디어/빌드 설정 (`outputFolder: "admin"`)
 - `postcss.config.mjs` - Tailwind CSS 4 PostCSS 설정
 - `.env` - `NEXT_PUBLIC_TINA_CLIENT_ID`, `TINA_TOKEN` 등 (커밋 금지)
-
-## 알려진 TODO
-
-- `src/const/navlinks.ts` - 링크 관리 통합 필요
-- `src/components/layouts/Navbar.tsx` - 코드 리팩토링 필요

@@ -1,2 +1,16 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "IBM Plex Sans KR", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-ink: #16181d;
+  --color-muted: #5b6472;
+  --color-line: #e3e6eb;
+  --color-accent: #1d4ed8;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}

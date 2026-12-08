@@ -33,13 +33,13 @@ export function SeriesNav({
           return (
             <li key={p.slug}>
               {isCurrent ? (
-                <span className="flex gap-2 font-semibold text-sky-700">
+                <span className="flex gap-2 font-semibold text-accent">
                   {inner}
                 </span>
               ) : (
                 <Link
                   href={`/blog/${p.slug}`}
-                  className="flex gap-2 text-gray-600 hover:text-sky-700"
+                  className="flex gap-2 text-gray-600 hover:text-accent"
                 >
                   {inner}
                 </Link>
@@ -51,7 +51,7 @@ export function SeriesNav({
       {next && (
         <Link
           href={`/blog/${next.slug}`}
-          className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-sky-700 hover:underline"
+          className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline"
         >
           다음 편: {next.title} →
         </Link>

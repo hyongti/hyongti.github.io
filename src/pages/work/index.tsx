@@ -16,10 +16,10 @@ const categories: { title: string; items: WorkItem[] }[] = [];
 
 const statusStyle: Record<Status, string> = {
   "완료": "bg-gray-50 text-gray-500 ring-gray-200",
-  "진행 중": "bg-sky-50 text-sky-700 ring-sky-100",
+  "진행 중": "bg-blue-50 text-accent ring-blue-100",
   "운영 중": "bg-emerald-50 text-emerald-700 ring-emerald-100",
   "판매 예정": "bg-amber-50 text-amber-700 ring-amber-100",
-  "연재 중": "bg-sky-50 text-sky-700 ring-sky-100",
+  "연재 중": "bg-blue-50 text-accent ring-blue-100",
 };
 
 function StatusChip({ status }: { status: Status }) {
@@ -36,7 +36,7 @@ function Item({ item }: { item: WorkItem }) {
   const inner = (
     <>
       <div className="flex items-center gap-2">
-        <h3 className="font-bold text-gray-800 group-hover:text-sky-700">
+        <h3 className="font-bold text-gray-800 group-hover:text-accent">
           {item.title}
         </h3>
         {item.status && <StatusChip status={item.status} />}
@@ -60,13 +60,13 @@ function Item({ item }: { item: WorkItem }) {
 
 const Work = () => {
   return (
-    <Content description="WORK">
+    <Content>
       <SEO
         title="Work"
         description="외주·제품·강의 — 김형태가 하는 일"
         url={`${SITE_URL}/work`}
       />
-      <div className="w-full max-w-2xl px-4">
+      <div className="w-full pt-10">
         {categories.length === 0 ? (
           <p className="text-center text-sm text-gray-400">준비 중입니다.</p>
         ) : (

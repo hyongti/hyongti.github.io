@@ -153,7 +153,7 @@ export function Comments({ slug }: { slug: string }) {
                     value={pwInput}
                     onChange={(e) => setPwInput(e.target.value)}
                     placeholder="비밀번호"
-                    className="w-28 rounded-md border border-gray-200 px-2 py-1 text-xs focus:border-sky-400 focus:outline-none"
+                    className="w-28 rounded-md border border-gray-200 px-2 py-1 text-xs focus:border-accent focus:outline-none"
                   />
                   <button
                     type="button"
