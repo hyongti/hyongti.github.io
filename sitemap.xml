@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://hyongti.github.io/blog</loc>
+    <loc>https://hyongti.github.io</loc>
+  </url>
+  <url>
+    <loc>https://hyongti.github.io/series</loc>
   </url>
   <url>
     <loc>https://hyongti.github.io/about</loc>
@@ -10,45 +13,45 @@
     <loc>https://hyongti.github.io/work</loc>
   </url>
   <url>
-    <loc>https://hyongti.github.io/blog/aiphobia</loc>
+    <loc>https://hyongti.github.io/posts/aiphobia</loc>
   </url>
   <url>
-    <loc>https://hyongti.github.io/blog/claude-code-beginners-1</loc>
+    <loc>https://hyongti.github.io/posts/claude-code-beginners-1</loc>
   </url>
   <url>
-    <loc>https://hyongti.github.io/blog/claude-code-beginners-10</loc>
+    <loc>https://hyongti.github.io/posts/claude-code-beginners-10</loc>
   </url>
   <url>
-    <loc>https://hyongti.github.io/blog/claude-code-beginners-11</loc>
+    <loc>https://hyongti.github.io/posts/claude-code-beginners-11</loc>
   </url>
   <url>
-    <loc>https://hyongti.github.io/blog/claude-code-beginners-2</loc>
+    <loc>https://hyongti.github.io/posts/claude-code-beginners-2</loc>
   </url>
   <url>
-    <loc>https://hyongti.github.io/blog/claude-code-beginners-3</loc>
+    <loc>https://hyongti.github.io/posts/claude-code-beginners-3</loc>
   </url>
   <url>
-    <loc>https://hyongti.github.io/blog/claude-code-beginners-4</loc>
+    <loc>https://hyongti.github.io/posts/claude-code-beginners-4</loc>
   </url>
   <url>
-    <loc>https://hyongti.github.io/blog/claude-code-beginners-5</loc>
+    <loc>https://hyongti.github.io/posts/claude-code-beginners-5</loc>
   </url>
   <url>
-    <loc>https://hyongti.github.io/blog/claude-code-beginners-6</loc>
+    <loc>https://hyongti.github.io/posts/claude-code-beginners-6</loc>
   </url>
   <url>
-    <loc>https://hyongti.github.io/blog/claude-code-beginners-7</loc>
+    <loc>https://hyongti.github.io/posts/claude-code-beginners-7</loc>
   </url>
   <url>
-    <loc>https://hyongti.github.io/blog/claude-code-beginners-8</loc>
+    <loc>https://hyongti.github.io/posts/claude-code-beginners-8</loc>
   </url>
   <url>
-    <loc>https://hyongti.github.io/blog/claude-code-beginners-9</loc>
+    <loc>https://hyongti.github.io/posts/claude-code-beginners-9</loc>
   </url>
   <url>
-    <loc>https://hyongti.github.io/blog/scarcity</loc>
+    <loc>https://hyongti.github.io/posts/scarcity</loc>
   </url>
   <url>
-    <loc>https://hyongti.github.io/blog/youtube-cs-basics</loc>
+    <loc>https://hyongti.github.io/posts/youtube-cs-basics</loc>
   </url>
 </urlset>
