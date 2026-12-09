@@ -25,7 +25,7 @@ pnpm lint     # ESLint 실행
 - `src/components/` - 컴포넌트
   - `layouts/` - `Layout`(720px 한 줄 칼럼), `Navbar`, `Footer`, `Content`
   - `SeriesCard.tsx`(`/series`의 시리즈 카드), `PostList.tsx`·`PostRow.tsx`(연도별 글 목록), `NoteTag.tsx`
-  - `SEO.tsx`, `YouTube.tsx`, `LinkCard.tsx`, `Callout.tsx`, `Video.tsx`, 댓글·좋아요·조회수(Supabase)
+  - `SEO.tsx`, `YouTube.tsx`, `LinkCard.tsx`, `Callout.tsx`, `Video.tsx`, `Giscus.tsx`(댓글·반응 — GitHub Discussions)
 - `src/lib/getAllPosts.ts` - 글 요약 조회. `getStaticProps`에서만 사용 (컴포넌트에서 import하면 프로덕션 빌드 실패)
 - `src/lib/posts.ts` - 타입, 시리즈 묶기, 날짜 포맷 등 순수 헬퍼
 - `src/lib/gtag.ts` - Google Analytics 헬퍼
@@ -62,7 +62,7 @@ pnpm lint     # ESLint 실행
 
 **배포:**
 - **Vercel:** GitHub 저장소와 연결. main 푸시 → 프로덕션(blog.shapetory.com), 다른 브랜치 푸시 → 미리보기 주소
-  - Vercel 환경 변수: `NEXT_PUBLIC_TINA_CLIENT_ID`, `TINA_TOKEN`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+  - Vercel 환경 변수: `NEXT_PUBLIC_TINA_CLIENT_ID`, `TINA_TOKEN`, `NEXT_PUBLIC_GA_ID`
   - 정적 익스포트(`output: "export"`)는 쓰지 않음 — 나중에 API Route를 붙이기 위해
 - **옛 주소:** `redirect/`의 페이지를 `.github/workflows/main.yml`이 gh-pages 브랜치로 올림 (`redirect/` 변경 시에만 실행). 옛 `/blog/글이름` 주소는 `/posts/글이름`으로 넘겨 줌
 

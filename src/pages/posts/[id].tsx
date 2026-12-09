@@ -6,9 +6,7 @@ import { Video } from "components/Video";
 import { Callout } from "components/Callout";
 import { SeriesNav } from "components/SeriesNav";
 import { PostNav } from "components/PostNav";
-import { ViewCounter } from "components/ViewCounter";
-import { LikeButton } from "components/LikeButton";
-import { Comments } from "components/Comments";
+import { Giscus } from "components/Giscus";
 import client from "../../../tina/__generated__/client";
 import { InferGetStaticPropsType, GetStaticPaths } from "next";
 import { useTina } from "tinacms/dist/react";
@@ -121,11 +119,9 @@ const Post = ({ data, query, variables, slug, seriesPosts, prev, next }: InferGe
           </h1>
           <div className="mt-3 flex items-center gap-2 font-mono text-xs text-muted">
             <span>{post.date}</span>
-            <ViewCounter slug={slug} />
           </div>
         </div>
         <TinaMarkdown content={post.body} components={components} />
-        <LikeButton slug={slug} />
         {post.series && (
           <SeriesNav
             series={post.series}
@@ -134,7 +130,7 @@ const Post = ({ data, query, variables, slug, seriesPosts, prev, next }: InferGe
           />
         )}
         <PostNav prev={prev} next={next} />
-        <Comments slug={slug} />
+        <Giscus slug={slug} />
       </article>
     </Content>
   );
