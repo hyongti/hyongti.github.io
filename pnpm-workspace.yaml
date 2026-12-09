@@ -1,2 +1,6 @@
 packages:
   - "packages/*"
+
+# 이미지 최적화를 쓰지 않아 sharp 의 설치 스크립트는 필요 없다 (CI 에서는 승인되지 않은 빌드가 오류가 된다).
+allowBuilds:
+  sharp: false
