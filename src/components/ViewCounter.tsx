@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import { supabase } from "lib/supabase";
+import { supabase, withTimeout } from "lib/supabase";
 
 export function ViewCounter({ slug }: { slug: string }) {
   const [count, setCount] = useState<number | null>(null);
+  // 서버에 닿지 않으면(프로젝트 중지 등) 조회수 자체를 숨긴다.
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -16,12 +18,16 @@ export function ViewCounter({ slug }: { slug: string }) {
     const isOwner = localStorage.getItem("owner") === "1";
 
     async function readOnly() {
-      const { data } = await supabase
-        .from("post_views")
-        .select("count")
-        .eq("post_slug", slug)
-        .maybeSingle();
-      if (!cancelled) setCount(data?.count ?? 0);
+      const { data, error } = await withTimeout(
+        supabase
+          .from("post_views")
+          .select("count")
+          .eq("post_slug", slug)
+          .maybeSingle(),
+      );
+      if (cancelled) return;
+      if (error) setFailed(true);
+      else setCount(data?.count ?? 0);
     }
 
     async function run() {
@@ -31,18 +37,30 @@ export function ViewCounter({ slug }: { slug: string }) {
         return;
       }
 
-      const { data, error } = await supabase.rpc("increment_view", { slug });
-      if (!cancelled && !error) {
-        sessionStorage.setItem(key, "1");
-        setCount(data as number);
+      const { data, error } = await withTimeout(
+        supabase.rpc("increment_view", { slug }),
+      );
+      if (cancelled) return;
+      if (error) {
+        setFailed(true);
+        return;
       }
+      sessionStorage.setItem(key, "1");
+      setCount(data as number);
     }
 
+    setFailed(false);
     run();
     return () => {
       cancelled = true;
     };
   }, [slug]);
 
-  return <span>조회 {count ?? "–"}</span>;
+  if (failed) return null;
+  return (
+    <>
+      <span>·</span>
+      <span>조회 {count ?? "–"}</span>
+    </>
+  );
 }

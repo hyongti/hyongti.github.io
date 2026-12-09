@@ -1,21 +1,27 @@
 import { useEffect, useState } from "react";
-import { supabase } from "lib/supabase";
+import { supabase, withTimeout } from "lib/supabase";
 
 export function LikeButton({ slug }: { slug: string }) {
   const [count, setCount] = useState<number | null>(null);
   const [liked, setLiked] = useState(false);
   const [busy, setBusy] = useState(false);
+  // 서버에 닿지 않으면 버튼 자체를 숨긴다.
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
+    setFailed(false);
     setLiked(localStorage.getItem(`liked:${slug}`) === "1");
-    supabase
-      .from("post_likes")
-      .select("count")
-      .eq("post_slug", slug)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (!cancelled) setCount(data?.count ?? 0);
+    withTimeout(
+      supabase
+        .from("post_likes")
+        .select("count")
+        .eq("post_slug", slug)
+        .maybeSingle(),
+    ).then(({ data, error }) => {
+        if (cancelled) return;
+        if (error) setFailed(true);
+        else setCount(data?.count ?? 0);
       });
     return () => {
       cancelled = true;
@@ -39,6 +45,9 @@ export function LikeButton({ slug }: { slug: string }) {
     }
     setBusy(false);
   }
+
+  // 숫자를 받아오기 전에는 그리지 않는다 (실패 시 잠깐 보였다 사라지는 것 방지).
+  if (failed || count === null) return null;
 
   return (
     <div className="not-prose mt-12 flex justify-center">

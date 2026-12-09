@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
-import { supabase } from "lib/supabase";
+import { supabase, withTimeout } from "lib/supabase";
 import { CommentForm } from "components/CommentForm";
 
 type Comment = {
@@ -15,6 +15,8 @@ export function Comments({ slug }: { slug: string }) {
   const [user, setUser] = useState<User | null>(null);
   const [comments, setComments] = useState<Comment[]>([]);
   const [loading, setLoading] = useState(true);
+  // 서버에 닿지 않으면 댓글 영역 전체를 숨긴다.
+  const [failed, setFailed] = useState(false);
 
   // 삭제(비밀번호 확인)
   const [pwPromptId, setPwPromptId] = useState<string | null>(null);
@@ -25,11 +27,14 @@ export function Comments({ slug }: { slug: string }) {
   const [liked, setLiked] = useState<Record<string, boolean>>({});
 
   const loadComments = useCallback(async () => {
-    const { data } = await supabase
-      .from("comments")
-      .select("id, author_name, body, created_at, likes")
-      .eq("post_slug", slug)
-      .order("created_at", { ascending: true });
+    const { data, error } = await withTimeout(
+      supabase
+        .from("comments")
+        .select("id, author_name, body, created_at, likes")
+        .eq("post_slug", slug)
+        .order("created_at", { ascending: true }),
+    );
+    setFailed(Boolean(error));
     setComments(data ?? []);
     setLoading(false);
   }, [slug]);
@@ -91,6 +96,8 @@ export function Comments({ slug }: { slug: string }) {
       setDeleteNotice("비밀번호가 일치하지 않습니다.");
     }
   }
+
+  if (failed) return null;
 
   return (
     <section className="not-prose mt-16">

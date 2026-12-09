@@ -121,7 +121,6 @@ const Post = ({ data, query, variables, slug, seriesPosts, prev, next }: InferGe
           </h1>
           <div className="mt-3 flex items-center gap-2 font-mono text-xs text-muted">
             <span>{post.date}</span>
-            <span>·</span>
             <ViewCounter slug={slug} />
           </div>
         </div>
