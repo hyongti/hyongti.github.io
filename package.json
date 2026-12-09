@@ -1,8 +1,7 @@
 {
   "scripts": {
-    "dev": "node scripts/generate-rss.mjs && tinacms dev -c \"next dev --turbopack\"",
-    "build": "node scripts/generate-rss.mjs && tinacms build --skip-cloud-checks && next build && node scripts/generate-sitemap.mjs",
-    "deploy": "next build && touch out/.nojekyll && git add out/ && git commit -m \"Deploy\" && git subtree push --prefix out origin gh-pages",
+    "dev": "node scripts/generate-rss.mjs && node scripts/generate-sitemap.mjs && tinacms dev -c \"next dev --turbopack\"",
+    "build": "node scripts/generate-rss.mjs && node scripts/generate-sitemap.mjs && tinacms build --skip-cloud-checks && next build",
     "start": "next start",
     "lint": "next lint"
   },

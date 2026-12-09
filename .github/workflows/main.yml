@@ -1,43 +1,26 @@
-name: GitHub Pages Deploy
+name: Redirect old domain
 
+# 블로그는 Vercel(blog.shapetory.com)에서 배포한다.
+# hyongti.github.io 에는 새 주소로 넘겨 주는 페이지(redirect/)만 올린다.
 on:
   push:
     branches:
       - main
+    paths:
+      - "redirect/**"
+      - ".github/workflows/main.yml"
+  workflow_dispatch:
 
 jobs:
-  build-and-deploy:
+  deploy-redirect:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout 🛎️
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: 'pnpm'
-
-      - name: Install and Build 🔧
-        env:
-          NEXT_PUBLIC_TINA_CLIENT_ID: ${{ secrets.TINA_CLIENT_ID }}
-          TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
-          NEXT_PUBLIC_GA_ID: ${{ secrets.NEXT_PUBLIC_GA_ID }}
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
-        run: |
-          pnpm install
-          pnpm build
-          rm -f ./out/admin/.gitignore
-          touch ./out/.nojekyll
-
-      - name: Deploy 🚀
+      - name: Deploy redirect page
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
-          folder: out
+          folder: redirect
+          clean: true

@@ -1,13 +1,13 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { SITE_URL } from "./site.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SITE_URL = "https://hyongti.github.io";
 const SITE_TITLE = "hyongti 블로그";
 const SITE_DESCRIPTION = "개발 블로그 - 웹 개발, 프로그래밍에 대한 글을 씁니다.";
 const POSTS_DIR = path.join(__dirname, "..", "posts");
-// public/ 에 써 두면 개발 서버에서도 열리고, 빌드 때 out/ 으로 복사된다.
+// public/ 에 써 두면 개발 서버와 배포 양쪽에서 그대로 서빙된다 (git 제외).
 const OUT_DIR = path.join(__dirname, "..", "public");
 
 // 프론트매터의 `key: value` 줄만 읽는다 (값은 따옴표로 감싸져 있을 수 있음).
