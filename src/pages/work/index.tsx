@@ -62,8 +62,8 @@ const Work = () => {
   return (
     <Content>
       <SEO
-        title="Work"
-        description="외주·제품·강의 — 김형태가 하는 일"
+        title="작업"
+        description="일 외로 만드는 것들"
         url={`${SITE_URL}/work`}
       />
       <div className="w-full pt-10">

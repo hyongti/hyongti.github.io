@@ -1,5 +1,4 @@
-import client from "../../tina/__generated__/client";
-
+// 클라이언트 번들에 들어가도 되는 순수 헬퍼만 둔다. 글 조회는 lib/getAllPosts.ts.
 export type PostSummary = {
   slug: string;
   title: string;
@@ -14,28 +13,6 @@ export type SeriesGroup = {
   posts: PostSummary[]; // seriesOrder 오름차순
   from: string;
   to: string;
-};
-
-// 전체 글 요약 (최신순). 같은 날짜면 시리즈 순서가 큰 글이 먼저.
-export const getAllPosts = async (): Promise<PostSummary[]> => {
-  const res = await client.queries.postConnection({ sort: "date", first: 1000 });
-  const posts = (res.data.postConnection.edges ?? [])
-    .map((edge) => edge?.node)
-    .filter(Boolean)
-    .map((node) => ({
-      slug: node!._sys.filename,
-      title: node!.title,
-      date: node!.date,
-      description: node!.description ?? "",
-      series: node!.series ?? null,
-      seriesOrder: node!.seriesOrder ?? null,
-    }));
-
-  return posts.sort(
-    (a, b) =>
-      b.date.localeCompare(a.date) ||
-      (b.seriesOrder ?? 0) - (a.seriesOrder ?? 0),
-  );
 };
 
 export const groupSeries = (posts: PostSummary[]): SeriesGroup[] => {

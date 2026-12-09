@@ -166,7 +166,7 @@ export default defineConfig({
                 .replace(/^-+|-+$/g, "");
             },
           },
-          router: ({ document }) => `/blog/${document._sys.filename}`,
+          router: ({ document }) => `/posts/${document._sys.filename}`,
         },
       },
     ],

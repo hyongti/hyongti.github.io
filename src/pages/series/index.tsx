@@ -1,6 +1,7 @@
 import SEO, { SITE_URL } from "components/SEO";
 import SeriesCard from "components/SeriesCard";
-import { getAllPosts, groupSeries } from "lib/posts";
+import { getAllPosts } from "lib/getAllPosts";
+import { groupSeries } from "lib/posts";
 import { InferGetStaticPropsType } from "next";
 
 const Series = ({ posts }: InferGetStaticPropsType<typeof getStaticProps>) => {

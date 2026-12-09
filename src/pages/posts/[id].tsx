@@ -76,7 +76,7 @@ const Post = ({ data, query, variables, slug, seriesPosts, prev, next }: InferGe
   });
 
   const post = tinaData.post;
-  const url = `${SITE_URL}/blog/${slug}`;
+  const url = `${SITE_URL}/posts/${slug}`;
   const fullTitle = post.series
     ? `${post.series}${post.seriesOrder ? ` (${post.seriesOrder})` : ""} — ${post.title}`
     : post.title;

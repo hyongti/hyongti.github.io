@@ -14,7 +14,7 @@ const PostRow = ({ post, showDescription, showSeries }: Props) => {
 
   return (
     <Link
-      href={`/blog/${post.slug}`}
+      href={`/posts/${post.slug}`}
       className="group flex flex-wrap gap-x-6 gap-y-1 border-b border-line py-[22px]"
     >
       <span className="w-16 pt-1 font-mono text-[13px] text-muted">

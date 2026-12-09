@@ -7,7 +7,8 @@ const SITE_URL = "https://hyongti.github.io";
 const SITE_TITLE = "hyongti 블로그";
 const SITE_DESCRIPTION = "개발 블로그 - 웹 개발, 프로그래밍에 대한 글을 씁니다.";
 const POSTS_DIR = path.join(__dirname, "..", "posts");
-const OUT_DIR = path.join(__dirname, "..", "out");
+// public/ 에 써 두면 개발 서버에서도 열리고, 빌드 때 out/ 으로 복사된다.
+const OUT_DIR = path.join(__dirname, "..", "public");
 
 // 프론트매터의 `key: value` 줄만 읽는다 (값은 따옴표로 감싸져 있을 수 있음).
 const parseFrontmatter = (source) => {
@@ -55,7 +56,7 @@ const posts = fs
 
 const items = posts
   .map((post) => {
-    const url = `${SITE_URL}/blog/${post.slug}`;
+    const url = `${SITE_URL}/posts/${post.slug}`;
     return `    <item>
       <title>${escapeXml(post.title)}</title>
       <link>${url}</link>

@@ -156,7 +156,7 @@ var config_default = defineConfig({
               return values.slug.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
             }
           },
-          router: ({ document }) => `/blog/${document._sys.filename}`
+          router: ({ document }) => `/posts/${document._sys.filename}`
         }
       }
     ]

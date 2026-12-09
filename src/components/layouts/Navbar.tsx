@@ -15,7 +15,9 @@ const Navbar = () => {
       </Link>
       <nav className="-mr-3 flex text-[15px]">
         {navlinks.map((nav) => {
-          const active = nav.match ? pathname.startsWith(nav.match) : false;
+          const active =
+            pathname === nav.link ||
+            (nav.match ? pathname.startsWith(nav.match) : false);
           return (
             <Link
               key={nav.title}

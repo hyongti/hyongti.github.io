@@ -27,7 +27,7 @@ const SeriesCard = ({ series }: { series: SeriesGroup }) => {
           return (
             <li key={post.slug} className="break-inside-avoid">
               <Link
-                href={`/blog/${post.slug}`}
+                href={`/posts/${post.slug}`}
                 className="flex items-baseline gap-3 py-[11px] text-[15px] leading-snug hover:text-accent"
               >
                 <span className="min-w-[18px] font-mono text-xs text-muted">
@@ -41,7 +41,7 @@ const SeriesCard = ({ series }: { series: SeriesGroup }) => {
         })}
       </ol>
       <Link
-        href={`/blog/${first.slug}`}
+        href={`/posts/${first.slug}`}
         className="mt-2.5 inline-block py-3 text-[15px] font-semibold text-accent hover:underline"
       >
         1편부터 읽기 →

@@ -22,12 +22,13 @@ pnpm deploy   # 빌드 후 out/ 을 gh-pages 브랜치로 subtree push (수동 �
 **기술 스택:** Next.js 15 (Pages Router), React 19, TypeScript 5, Tailwind CSS 4, TinaCMS (MDX 콘텐츠 관리), Prism.js (코드 하이라이팅)
 
 **주요 디렉토리:**
-- `src/pages/` - Next.js 페이지 라우트 (`index`, `blog`, `series`, `about`, `work`), `_document.tsx`(웹폰트 로드)
+- `src/pages/` - Next.js 페이지 라우트 (`index`, `posts/[id]`, `series`, `about`, `work`), `_document.tsx`(웹폰트 로드)
 - `src/components/` - 컴포넌트
   - `layouts/` - `Layout`(720px 한 줄 칼럼), `Navbar`, `Footer`, `Content`
-  - `SeriesCard.tsx`(홈의 시리즈 카드), `PostList.tsx`·`PostRow.tsx`(연도별 글 목록), `NoteTag.tsx`
+  - `SeriesCard.tsx`(`/series`의 시리즈 카드), `PostList.tsx`·`PostRow.tsx`(연도별 글 목록), `NoteTag.tsx`
   - `SEO.tsx`, `YouTube.tsx`, `LinkCard.tsx`, `Callout.tsx`, `Video.tsx`, 댓글·좋아요·조회수(Supabase)
-- `src/lib/posts.ts` - 글 요약 조회(`getAllPosts`), 시리즈 묶기, 날짜 포맷 헬퍼
+- `src/lib/getAllPosts.ts` - 글 요약 조회. `getStaticProps`에서만 사용 (컴포넌트에서 import하면 프로덕션 빌드 실패)
+- `src/lib/posts.ts` - 타입, 시리즈 묶기, 날짜 포맷 등 순수 헬퍼
 - `src/lib/gtag.ts` - Google Analytics 헬퍼
 - `src/const/navlinks.ts` - 내비게이션 링크 정의
 - `src/const/series.ts` - 시리즈별 한 줄 설명
@@ -35,15 +36,15 @@ pnpm deploy   # 빌드 후 out/ 을 gh-pages 브랜치로 subtree push (수동 �
 - `posts/` - MDX 형식의 블로그 글
 - `tina/` - TinaCMS 설정 및 생성된 클라이언트/타입
 - `scripts/generate-sitemap.mjs` - 빌드 시 `sitemap.xml` / `robots.txt` 생성
-- `scripts/generate-rss.mjs` - 빌드 시 `posts/` 프론트매터로 `out/rss.xml` 생성
+- `scripts/generate-rss.mjs` - `dev`·`build` 시작 시 `posts/` 프론트매터로 `public/rss.xml` 생성 (git 제외)
 
 **콘텐츠 시스템 (TinaCMS):**
 - 블로그 글은 `posts/` 디렉토리에 MDX 파일로 저장
 - 프론트매터 필드: `slug`(파일명·URL로 사용), `title`, `date`, `description`
 - 콘텐츠 스키마는 `tina/config.ts`의 `post` 컬렉션에 정의
 - `tina/__generated__/client.ts`의 생성된 클라이언트로 글 조회
-  - 목록: `client.queries.postConnection` (`src/lib/posts.ts`의 `getAllPosts` → 홈, `/blog`)
-  - 단일 글: `client.queries.post` + `useTina` + `<TinaMarkdown>` (`src/pages/blog/[id].tsx`)
+  - 목록: `client.queries.postConnection` (`src/lib/getAllPosts.ts` → 홈, `/series`)
+  - 단일 글: `client.queries.post` + `useTina` + `<TinaMarkdown>` (`src/pages/posts/[id].tsx`)
 - 본문에서 사용 가능한 커스텀 컴포넌트 (config의 `templates`에 정의):
   - `<YouTube id="..." />` - 유튜브 임베드
   - `<LinkCard url="..." />` - 링크 미리보기 카드
@@ -54,10 +55,10 @@ pnpm deploy   # 빌드 후 out/ 을 gh-pages 브랜치로 subtree push (수동 �
 2. **직접 작성:** `posts/`에 `.mdx` 파일 생성 후 프론트매터(`slug`, `title`, `date`, `description`) 작성
 
 **라우팅:**
-- `/` → 홈 (소개 · 시리즈 카드 · 시리즈가 아닌 글 "주절주절")
-- `/blog` - 글 목록, `/blog/[id]` - 개별 글 (파일명이 slug)
+- `/` → 글 목록 (헤더의 "글"). 별도 `/posts` 목록 페이지는 없음
+- `/posts/[id]` - 개별 글 (파일명이 slug)
 - `/series` - 시리즈 모음
-- `/about`, `/work` (`/work`는 준비 중이라 내비게이션에서 빠져 있음)
+- `/about`, `/work` (메뉴 이름은 "작업" — 일 외로 만든 것들. 아직 내용 없음)
 
 **배포:**
 - `next.config.js`에서 `output: "export"`로 `out/` 디렉토리에 정적 익스포트

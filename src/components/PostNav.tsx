@@ -14,7 +14,7 @@ export function PostNav({
     <nav className="not-prose mt-10 grid grid-cols-2 gap-3">
       {prev ? (
         <Link
-          href={`/blog/${prev.slug}`}
+          href={`/posts/${prev.slug}`}
           className="group flex flex-col rounded-xl border border-gray-200 p-4 transition-colors hover:border-blue-200 hover:bg-blue-50/50"
         >
           <span className="text-xs text-gray-400">← 이전 글</span>
@@ -27,7 +27,7 @@ export function PostNav({
       )}
       {next ? (
         <Link
-          href={`/blog/${next.slug}`}
+          href={`/posts/${next.slug}`}
           className="group flex flex-col items-end rounded-xl border border-gray-200 p-4 text-right transition-colors hover:border-blue-200 hover:bg-blue-50/50"
         >
           <span className="text-xs text-gray-400">다음 글 →</span>

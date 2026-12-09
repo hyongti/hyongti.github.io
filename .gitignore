@@ -16,6 +16,7 @@
 /build
 /public/sitemap*.xml
 /public/robots.txt
+/public/rss.xml
 /public/dataset.json
 /public/manifest.json
 /.bin

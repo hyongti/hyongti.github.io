@@ -38,7 +38,7 @@ export function SeriesNav({
                 </span>
               ) : (
                 <Link
-                  href={`/blog/${p.slug}`}
+                  href={`/posts/${p.slug}`}
                   className="flex gap-2 text-gray-600 hover:text-accent"
                 >
                   {inner}
@@ -50,7 +50,7 @@ export function SeriesNav({
       </ol>
       {next && (
         <Link
-          href={`/blog/${next.slug}`}
+          href={`/posts/${next.slug}`}
           className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline"
         >
           다음 편: {next.title} →
