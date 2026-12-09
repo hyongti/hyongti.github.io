@@ -1,0 +1,34 @@
+{
+  "name": "blog",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "predev": "node scripts/sync-content.mjs && node scripts/generate-rss.mjs && node scripts/generate-sitemap.mjs",
+    "prebuild": "node scripts/sync-content.mjs && node scripts/generate-rss.mjs && node scripts/generate-sitemap.mjs"
+  },
+  "dependencies": {
+    "@babel/runtime": "^8.1.5",
+    "@heroicons/react": "^2.2.0",
+    "@microlink/react": "^5.5.24",
+    "gray-matter": "^4.0.3",
+    "next": "^15.1.6",
+    "next-mdx-remote": "^6.0.0",
+    "prismjs": "^1.30.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@tailwindcss/typography": "^0.5.16",
+    "@types/node": "^22.19.7",
+    "@types/prismjs": "^1.26.5",
+    "@types/react": "^19.0.7",
+    "prettier": "^3.4.2",
+    "prettier-plugin-tailwindcss": "^0.6.11",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.3"
+  }
+}

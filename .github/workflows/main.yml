@@ -4,38 +4,58 @@ on:
   push:
     branches:
       - main
+  # 글 저장소(hyongti/blog-content)의 변경을 주기적으로 반영한다. 바뀐 게 없으면 gh-pages 커밋도 생기지 않는다.
+  schedule:
+    - cron: "17 */3 * * *"
+  # 글을 올린 뒤 바로 반영하려면: pnpm publish-site (gh workflow run)
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout 🛎️
+      - name: Checkout
         uses: actions/checkout@v4
+
+      # content 서브모듈은 비공개 저장소라 GITHUB_TOKEN 으로 받을 수 없다.
+      # 그 저장소에만 등록한 읽기 전용 배포 키로, 그 저장소 주소만 SSH 로 바꿔 받는다.
+      - name: Set up content deploy key
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.CONTENT_DEPLOY_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts
+          git config --global \
+            url."git@github.com:hyongti/blog-content.git".insteadOf \
+            "https://github.com/hyongti/blog-content.git"
+
+      - name: Fetch content
+        run: git submodule update --init --depth 1 content
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 9
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: 'pnpm'
+          node-version: 24
+          cache: pnpm
 
-      - name: Install and Build 🔧
+      # prebuild(scripts/sync-content.mjs)가 CI 에서는 content 를 글 저장소 최신 커밋으로 올린다.
+      - name: Install and Build
         env:
-          NEXT_PUBLIC_TINA_CLIENT_ID: ${{ secrets.TINA_CLIENT_ID }}
-          TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
           NEXT_PUBLIC_GA_ID: ${{ secrets.NEXT_PUBLIC_GA_ID }}
         run: |
-          pnpm install
+          pnpm install --frozen-lockfile
           pnpm build
-          rm -f ./out/admin/.gitignore
-          touch ./out/.nojekyll
+          touch packages/blog/out/.nojekyll
 
-      - name: Deploy 🚀
+      - name: Deploy
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
-          folder: out
+          folder: packages/blog/out
