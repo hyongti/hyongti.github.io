@@ -5,8 +5,8 @@ import { useEffect, useRef } from "react";
 const REPO = "hyongti/hyongti.github.io";
 const REPO_ID = "R_kgDOJFKnHw";
 const CATEGORY = "Announcements";
-// Discussions를 켠 뒤 Announcements 카테고리의 id를 넣는다. 비어 있으면 댓글 영역을 그리지 않는다.
-const CATEGORY_ID = "";
+// Announcements 카테고리의 id. 비우면 댓글 영역을 그리지 않는다.
+const CATEGORY_ID = "DIC_kwDOJFKnH84DNDbX";
 
 // 토론은 글 slug로 찾는다(mapping "specific"). 도메인이나 경로가 바뀌어도 댓글이 따라온다.
 export function Giscus({ slug }: { slug: string }) {
