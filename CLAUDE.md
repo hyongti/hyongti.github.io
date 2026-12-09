@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로젝트 개요
 
-Next.js 15와 TinaCMS로 구축된 개인 블로그/포트폴리오 웹사이트. Vercel에 배포되어 https://blog.shapetory.com 에서 서비스됨. 옛 주소 hyongti.github.io 는 새 주소로 넘겨 주는 페이지만 남아 있음.
+Next.js 15와 TinaCMS로 구축된 개인 블로그/포트폴리오 웹사이트. 정적 사이트로 익스포트되어 GitHub Pages에 배포되고, https://blog.shapetory.com 에서 서비스됨.
 
 ## 명령어
 
@@ -61,14 +61,15 @@ pnpm lint     # ESLint 실행
 - `/about`, `/work` (메뉴 이름은 "작업" — 일 외로 만든 것들. 아직 내용 없음)
 
 **배포:**
-- **Vercel:** GitHub 저장소와 연결. main 푸시 → 프로덕션(blog.shapetory.com), 다른 브랜치 푸시 → 미리보기 주소
-  - Vercel 환경 변수: `NEXT_PUBLIC_TINA_CLIENT_ID`, `TINA_TOKEN`, `NEXT_PUBLIC_GA_ID`
-  - 정적 익스포트(`output: "export"`)는 쓰지 않음 — 나중에 API Route를 붙이기 위해
-- **옛 주소:** `redirect/`의 페이지를 `.github/workflows/main.yml`이 gh-pages 브랜치로 올림 (`redirect/` 변경 시에만 실행). 옛 `/blog/글이름` 주소는 `/posts/글이름`으로 넘겨 줌
+- `next.config.js`에서 `output: "export"`로 `out/` 디렉토리에 정적 익스포트
+- **자동 배포:** main 브랜치 푸시 시 `.github/workflows/main.yml`이 빌드 후 gh-pages 브랜치로 배포 (GitHub Pages)
+  - 필요한 GitHub Secrets: `TINA_CLIENT_ID`, `TINA_TOKEN`, `NEXT_PUBLIC_GA_ID`
+- **도메인:** `blog.shapetory.com` (DNS는 Cloudflare에서 `blog` CNAME → `hyongti.github.io`). 커스텀 도메인을 켜면 GitHub이 `hyongti.github.io`로 오는 요청을 새 주소로 넘겨 줌
+- **댓글·반응:** giscus (이 저장소의 GitHub Discussions). 저장소는 공개여야 함
 
 ## 설정 파일
 
-- `next.config.js` - 이미지 최적화 비활성화
+- `next.config.js` - 정적 익스포트(`output: "export"`), 이미지 최적화 비활성화
 - `tina/config.ts` - TinaCMS 스키마 및 미디어/빌드 설정 (`outputFolder: "admin"`)
 - `postcss.config.mjs` - Tailwind CSS 4 PostCSS 설정
 - `.env` - `NEXT_PUBLIC_TINA_CLIENT_ID`, `TINA_TOKEN` 등 (커밋 금지)
