@@ -4,6 +4,11 @@ import { LinkCard } from "components/LinkCard";
 import { YouTube } from "components/YouTube";
 import { Video } from "components/Video";
 import { Callout } from "components/Callout";
+import { ScrubDemo } from "components/demos/ScrubDemo";
+import { CameraDemo } from "components/demos/CameraDemo";
+import { TransitionDemo } from "components/demos/TransitionDemo";
+import { EffectDemo } from "components/demos/EffectDemo";
+import { ProblemDemo } from "components/demos/ProblemDemo";
 import { SeriesNav } from "components/SeriesNav";
 import { PostNav } from "components/PostNav";
 import { Giscus } from "components/Giscus";
@@ -71,6 +76,11 @@ const components = {
   Callout: (props: { icon?: string; children?: any }) => (
     <Callout icon={props.icon}>{props.children}</Callout>
   ),
+  ScrubDemo,
+  CameraDemo,
+  TransitionDemo,
+  EffectDemo,
+  ProblemDemo,
 };
 
 const Post = ({ post, source, slug, seriesPosts, prev, next }: InferGetStaticPropsType<typeof getStaticProps>) => {
